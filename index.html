@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Blush">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Blush — beauty planner</title>
+<style>
+:root{--bg:#fff8f8;--paper:#fff;--pink:#e8b9c8;--pink2:#f8e7ec;--rose:#a65d76;--ink:#46353c;--muted:#a58e96;--line:#f1e4e8;--green:#789b85;--shadow:0 10px 28px rgba(151,91,112,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 18px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 20px}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:.3px;color:#a65d76}.sub{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--pink2);display:grid;place-items:center;color:var(--rose);font-size:18px}
+h1{font-size:24px;margin:6px 0 4px;font-weight:650}h2{font-size:17px;margin:0;font-weight:650}.muted{color:var(--muted)}.small{font-size:12px}
+.greeting{margin:6px 0 18px}.date-line{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}
+.stat .label{font-size:12px;color:var(--muted)}.stat .num{font-size:23px;font-weight:700;margin-top:7px}.stat .foot{font-size:11px;color:var(--rose);margin-top:3px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.link{border:0;background:none;color:var(--rose);font-size:13px;padding:5px}
+.appointment{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.appointment:first-of-type{border-top:0}.time{font-weight:700;color:var(--rose);min-width:52px}.person{font-weight:600}.detail{font-size:12px;color:var(--muted);margin-top:3px}
+.pill{margin-left:auto;background:var(--pink2);color:var(--rose);padding:6px 9px;border-radius:20px;font-size:11px}
+.primary{border:0;border-radius:15px;background:var(--rose);color:white;padding:13px 16px;font-weight:600;box-shadow:0 6px 15px #a65d7628}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--rose);border-radius:13px;padding:10px 13px}
+.full{width:100%}.empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:13px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffdfdF2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.nav-inner{width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.nav-btn{border:0;background:transparent;color:#b29da5;padding:6px 2px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-btn .ico{font-size:19px}.nav-btn.active{color:var(--rose);background:var(--pink2)}
+.view{display:none}.view.active{display:block}
+.topline{display:flex;align-items:center;justify-content:space-between;margin:9px 0 17px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin:15px 0}
+.monthbar button{border:0;background:var(--pink2);color:var(--rose);width:32px;height:32px;border-radius:50%;font-size:18px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.weekday{font-size:10px;color:var(--muted);padding:7px 0}
+.day{border:0;background:transparent;color:var(--ink);border-radius:12px;min-height:42px;font-size:13px;position:relative}.day.dim{color:#d7cbd0}.day.selected{background:var(--rose);color:white}.day.has:after{content:"";width:4px;height:4px;border-radius:50%;background:#d99bb0;position:absolute;bottom:4px;left:calc(50% - 2px)}.day.selected:after{background:white}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{border:1px solid var(--line);background:#fffafb;border-radius:12px;padding:12px;color:var(--ink);width:100%;outline:none}textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.listitem{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.listitem:first-child{border-top:0}
+.client-initial{width:39px;height:39px;flex:none;border-radius:14px;background:var(--pink2);color:var(--rose);display:grid;place-items:center;font-weight:700}
+.clientrow{display:flex;align-items:center;gap:11px}
+.money{font-weight:700;color:var(--rose)}
+.modal{position:fixed;inset:0;background:#4b303c55;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--bg);width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{border:0;background:var(--pink2);color:var(--rose);border-radius:50%;width:32px;height:32px;font-size:18px}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#49343d;color:white;padding:10px 15px;border-radius:20px;font-size:12px;display:none;z-index:20}
+@media(min-width:520px){body{padding:20px 0}.app{border-radius:28px;overflow:hidden;min-height:calc(100vh - 40px);background:var(--bg)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">Blush</div><div class="sub">beauty planner</div></div><div class="avatar">✿</div></header>
+<section id="home" class="view active">
+<div class="greeting"><div class="date-line" id="todayText"></div><h1>Добро пожаловать!</h1><div class="muted small">Твоё пространство для красивой работы</div></div>
+<div class="stats">
+<div class="stat"><div class="label">Записи сегодня</div><div class="num" id="todayCount">0</div><div class="foot">в расписании</div></div>
+<div class="stat"><div class="label">Клиентов</div><div class="num" id="clientCount">0</div><div class="foot">в базе Blush</div></div>
+<div class="stat"><div class="label">Доход за месяц</div><div class="num" id="monthIncome">0 ₽</div><div class="foot">по завершённым визитам</div></div>
+<div class="stat"><div class="label">Ближайшая запись</div><div class="num" id="nextTime">—</div><div class="foot" id="nextName">пока нет записей</div></div>
+</div>
+<div class="card"><div class="section-head"><h2>Сегодня</h2><button class="link" onclick="switchView('calendar')">Весь календарь →</button></div><div id="todayList"></div></div>
+<button class="primary full" onclick="openAppointment()">＋ Добавить запись</button>
+</section>
+<section id="calendar" class="view">
+<div class="topline"><div><h1>Календарь</h1><div class="muted small">Твоё расписание</div></div><button class="primary" onclick="openAppointment()">＋ Запись</button></div>
+<div class="card">
+<div class="monthbar"><button onclick="changeMonth(-1)">‹</button><h2 id="monthTitle"></h2><button onclick="changeMonth(1)">›</button></div>
+<div class="week" id="calendarGrid"></div>
+</div>
+<div class="card"><div class="section-head"><h2 id="selectedDateTitle">Записи</h2><span class="small muted" id="selectedCount"></span></div><div id="dayList"></div></div>
+</section>
+<section id="clients" class="view">
+<div class="topline"><div><h1>Клиенты</h1><div class="muted small">Твоя клиентская база</div></div><button class="primary" onclick="openClient()">＋ Клиент</button></div>
+<div class="field"><input id="clientSearch" placeholder="Поиск по имени или телефону…" oninput="renderClients()"></div>
+<div class="card"><div id="clientList"></div></div>
+</section>
+<section id="finance" class="view">
+<div class="topline"><div><h1>Финансы</h1><div class="muted small">Доходы и статистика</div></div></div>
+<div class="stats"><div class="stat"><div class="label">Доход за месяц</div><div class="num" id="financeMonth">0 ₽</div></div><div class="stat"><div class="label">Всего заработано</div><div class="num" id="financeAll">0 ₽</div></div></div>
+<div class="card"><div class="section-head"><h2>Последние оплаты</h2></div><div id="paymentList"></div></div>
+<div class="muted small">В доход учитываются только записи со статусом «Завершена».</div>
+</section>
+<section id="history" class="view">
+<div class="topline"><div><h1>История</h1><div class="muted small">Прошлые посещения</div></div></div>
+<div class="card"><div id="historyList"></div></div>
+</section>
+</div>
+<nav><div class="nav-inner">
+<button class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="ico">⌂</span>Главная</button>
+<button class="nav-btn" data-view="calendar" onclick="switchView('calendar')"><span class="ico">▦</span>Календарь</button>
+<button class="nav-btn" data-view="clients" onclick="switchView('clients')"><span class="ico">♡</span>Клиенты</button>
+<button class="nav-btn" data-view="finance" onclick="switchView('finance')"><span class="ico">₽</span>Финансы</button>
+<button class="nav-btn" data-view="history" onclick="switchView('history')"><span class="ico">◷</span>История</button>
+</div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-head"><h2 id="modalTitle">Новая запись</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('blushData')||'{"clients":[],"appointments":[]}');
+let selected=new Date(); selected.setHours(0,0,0,0);
+let month=new Date(selected.getFullYear(),selected.getMonth(),1);
+const ruDate=d=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);
+const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n||0)+' ₽';
+const iso=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const save=()=>localStorage.setItem('blushData',JSON.stringify(data));
+const client=id=>data.clients.find(c=>c.id===id);
+const appts=()=>[...data.appointments].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const done=a=>a.status==='Завершена';
+function switchView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));renderAll()}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
+function appointmentHTML(a){let c=client(a.clientId);return `<div class="appointment"><div class="time">${a.time}</div><div style="min-width:0"><div class="person">${esc(c?.name||'Клиент удалён')}</div><div class="detail">${esc(a.service)} · ${money(a.price)}</div></div><span class="pill">${esc(a.status)}</span></div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHome(){
+let today=iso(new Date()), todayA=appts().filter(a=>a.date===today);
+let m=iso(new Date()).slice(0,7), incomes=appts().filter(a=>done(a)&&a.date.startsWith(m)).reduce((s,a)=>s+Number(a.price||0),0);
+let next=appts().find(a=>(a.date+'T'+a.time)>=new Date().toISOString().slice(0,16)&&a.status!=='Отменена');
+$('todayText').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+$('todayCount').textContent=todayA.length;$('clientCount').textContent=data.clients.length;$('monthIncome').textContent=money(incomes);
+$('nextTime').textContent=next?next.time:'—';$('nextName').textContent=next?(client(next.clientId)?.name||'Клиент'):'пока нет записей';
+$('todayList').innerHTML=todayA.length?todayA.map(appointmentHTML).join(''):'<div class="empty">На сегодня записей нет 🌷</div>';
+}
+function renderCalendar(){
+$('monthTitle').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(month);
+let first=new Date(month.getFullYear(),month.getMonth(),1), start=(first.getDay()+6)%7, days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+let cells=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="weekday">${x}</div>`).join('');
+for(let i=0;i<start;i++)cells+='<div></div>';
+for(let d=1;d<=days;d++){let date=new Date(month.getFullYear(),month.getMonth(),d), key=iso(date), has=data.appointments.some(a=>a.date===key&&a.status!=='Отменена');cells+=`<button class="day ${key===iso(selected)?'selected':''} ${has?'has':''}" onclick="selectDay('${key}')">${d}</button>`}
+$('calendarGrid').innerHTML=cells;
+let key=iso(selected), items=appts().filter(a=>a.date===key);
+$('selectedDateTitle').textContent=ruDate(selected);$('selectedCount').textContent=items.length+' записей';
+$('dayList').innerHTML=items.length?items.map(a=>`<div onclick="editAppointment('${a.id}')">${appointmentHTML(a)}</div>`).join(''):'<div class="empty">На эту дату записей нет</div>';
+}
+function selectDay(k){selected=new Date(k+'T00:00:00');renderCalendar()}
+function changeMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);renderCalendar()}
+function renderClients(){let q=($('clientSearch')?.value||'').toLowerCase();let list=data.clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));$('clientList').innerHTML=list.length?list.map(c=>`<div class="listitem"><div class="clientrow"><div class="client-initial">${esc(c.name[0]||'♡')}</div><div><div class="person">${esc(c.name)}</div><div class="detail">${esc(c.phone||'Телефон не указан')}</div></div></div><button class="link" onclick="clientDetails('${c.id}')">Открыть</button></div>`).join(''):'<div class="empty">Пока нет клиентов. Добавь первую карточку 🌸</div>'}
+function clientDetails(id){let c=client(id);if(!c)return;let visits=appts().filter(a=>a.clientId===id);showModal(c.name,`<p class="muted small">${esc(c.phone||'Телефон не указан')}</p><p>${esc(c.notes||'Заметок пока нет')}</p><h3>Посещения</h3>${visits.length?visits.map(a=>`<div class="listitem"><span>${esc(a.date)} · ${esc(a.service)}</span><b>${money(a.price)}</b></div>`).join(''):'<div class="empty">Посещений пока нет</div>'}<button class="secondary full" onclick="closeModal()">Закрыть</button>`)}
+function renderFinance(){let doneA=appts().filter(done),m=iso(new Date()).slice(0,7);$('financeMonth').textContent=money(doneA.filter(a=>a.date.startsWith(m)).reduce((s,a)=>s+Number(a.price||0),0));$('financeAll').textContent=money(doneA.reduce((s,a)=>s+Number(a.price||0),0));$('paymentList').innerHTML=doneA.length?doneA.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,12).map(a=>`<div class="listitem"><div><b>${esc(client(a.clientId)?.name||'Клиент')}</b><div class="detail">${esc(a.date)} · ${esc(a.service)}</div></div><b class="money">${money(a.price)}</b></div>`).join(''):'<div class="empty">Оплат пока нет</div>'}
+function renderHistory(){let list=appts().filter(a=>a.status==='Завершена').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));$('historyList').innerHTML=list.length?list.map(a=>`<div class="listitem"><div><b>${esc(client(a.clientId)?.name||'Клиент')}</b><div class="detail">${esc(a.date)} · ${esc(a.time)} · ${esc(a.service)}</div></div><b class="money">${money(a.price)}</b></div>`).join(''):'<div class="empty">Завершённые посещения появятся здесь</div>'}
+function renderAll(){renderHome();renderCalendar();renderClients();renderFinance();renderHistory()}
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function openClient(){showModal('Новый клиент',`<form onsubmit="saveClient(event)"><div class="field"><label>Имя клиента *</label><input name="name" required placeholder="Например, Анна"></div><div class="field"><label>Телефон</label><input name="phone" type="tel" placeholder="+7…"></div><div class="field"><label>Заметки</label><textarea name="notes" placeholder="Предпочтения, важные заметки…"></textarea></div><button class="primary full">Сохранить клиента</button></form>`)}
+function saveClient(e){e.preventDefault();let f=new FormData(e.target);data.clients.push({id:crypto.randomUUID(),name:f.get('name').trim(),phone:f.get('phone').trim(),notes:f.get('notes').trim()});save();closeModal();renderAll();toast('Клиент добавлен')}
+function openAppointment(){let opts=data.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');showModal('Новая запись',`<form onsubmit="saveAppointment(event)"><div class="field"><label>Клиент *</label><select name="clientId" required>${opts||'<option value="">Сначала добавь клиента</option>'}</select></div><div class="field"><label>Процедура *</label><input name="service" required placeholder="Например, уходовая процедура"></div><div class="row"><div class="field"><label>Дата *</label><input name="date" type="date" required value="${iso(selected)}"></div><div class="field"><label>Время *</label><input name="time" type="time" required value="10:00"></div></div><div class="row"><div class="field"><label>Стоимость, ₽</label><input name="price" type="number" min="0" step="1" value="0"></div><div class="field"><label>Статус</label><select name="status"><option>Запланирована</option><option>Завершена</option><option>Отменена</option></select></div></div><div class="field"><label>Заметки</label><textarea name="notes" placeholder="Дополнительная информация"></textarea></div><button class="primary full" ${data.clients.length?'':'disabled'}>Сохранить запись</button>${data.clients.length?'':'<p class="small muted">Сначала добавь клиента в разделе «Клиенты».</p>'}</form>`)}
+function saveAppointment(e){e.preventDefault();let f=new FormData(e.target);if(!f.get('clientId'))return;data.appointments.push({id:crypto.randomUUID(),clientId:f.get('clientId'),service:f.get('service').trim(),date:f.get('date'),time:f.get('time'),price:Number(f.get('price')||0),status:f.get('status'),notes:f.get('notes').trim()});selected=new Date(f.get('date')+'T00:00:00');month=new Date(selected.getFullYear(),selected.getMonth(),1);save();closeModal();renderAll();toast('Запись сохранена')}
+function editAppointment(id){let a=data.appointments.find(x=>x.id===id);if(!a)return;showModal('Изменить запись',`<div class="field"><label>Статус</label><select id="editStatus"><option ${a.status==='Запланирована'?'selected':''}>Запланирована</option><option ${a.status==='Завершена'?'selected':''}>Завершена</option><option ${a.status==='Отменена'?'selected':''}>Отменена</option></select></div><div class="field"><label>Стоимость, ₽</label><input id="editPrice" type="number" value="${a.price}"></div><div class="field"><label>Заметки</label><textarea id="editNotes">${esc(a.notes||'')}</textarea></div><button class="primary full" onclick="updateAppointment('${id}')">Сохранить изменения</button><button class="secondary full" style="margin-top:9px" onclick="deleteAppointment('${id}')">Удалить запись</button>`)}
+function updateAppointment(id){let a=data.appointments.find(x=>x.id===id);a.status=$('editStatus').value;a.price=Number($('editPrice').value||0);a.notes=$('editNotes').value;save();closeModal();renderAll();toast('Изменения сохранены')}
+function deleteAppointment(id){if(!confirm('Удалить эту запись?'))return;data.appointments=data.appointments.filter(a=>a.id!==id);save();closeModal();renderAll();toast('Запись удалена')}
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
